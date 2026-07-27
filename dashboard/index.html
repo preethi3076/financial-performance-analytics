@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Financial Performance & Profitability Analytics Engine</title>
+    <!-- Google Fonts & Chart.js -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- HEADER NAVBAR -->
+    <header class="app-header">
+        <div class="header-left">
+            <div class="logo-badge">
+                <span class="logo-icon">📈</span>
+                <span class="logo-text">FinMetrics <span class="badge-tag">FINANCIAL INTELLIGENCE</span></span>
+            </div>
+        </div>
+        <div class="header-center">
+            <nav class="nav-tabs">
+                <button class="nav-tab active" data-tab="overview">Financial Overview</button>
+                <button class="nav-tab" data-tab="margins">Margin & Trend Analysis</button>
+                <button class="nav-tab" data-tab="dupont">DuPont ROE Breakdown</button>
+                <button class="nav-tab" data-tab="simulator">Profitability Simulator</button>
+                <button class="nav-tab" data-tab="sql">SQL Query Lab</button>
+            </nav>
+        </div>
+        <div class="header-right">
+            <span class="author-tag">Built by <strong>Lenka Sri Sai Preethi</strong> (NIT Durgapur)</span>
+        </div>
+    </header>
+
+    <!-- MAIN APP CONTAINER -->
+    <main class="main-content">
+
+        <!-- TAB 1: OVERVIEW -->
+        <section id="tab-overview" class="tab-pane active">
+            <div class="section-banner alert-banner">
+                <div class="banner-icon">💼</div>
+                <div class="banner-text">
+                    <h3>5-Year Corporate Financial Performance Summary (2021 - 2025)</h3>
+                    <p>Tracked 3 Enterprise Sectors: <strong>Apex Tech Solutions</strong> (High Margin), <strong>Consumer Retail</strong>, and <strong>Energy Infrastructure</strong>.</p>
+                </div>
+                <button class="btn btn-primary" onclick="openMemoModal()">Read Financial Memo</button>
+            </div>
+
+            <!-- KPI GRID -->
+            <div class="kpi-grid">
+                <div class="kpi-card glow-cyan">
+                    <span class="kpi-label">2025 Total Revenue</span>
+                    <div class="kpi-value">$15.74M</div>
+                    <span class="kpi-sub positive">↑ +12.0% YoY Growth</span>
+                </div>
+                <div class="kpi-card glow-emerald">
+                    <span class="kpi-label">Gross Profit Margin</span>
+                    <div class="kpi-value">65.0%</div>
+                    <span class="kpi-sub positive">Target: &gt; 50%</span>
+                </div>
+                <div class="kpi-card glow-violet">
+                    <span class="kpi-label">Net Profit Margin</span>
+                    <div class="kpi-value">20.85%</div>
+                    <span class="kpi-sub">$3.28M Net Income</span>
+                </div>
+                <div class="kpi-card glow-amber">
+                    <span class="kpi-label">DuPont Return on Equity (ROE)</span>
+                    <div class="kpi-value">25.09%</div>
+                    <span class="kpi-sub">1.51x Equity Multiplier</span>
+                </div>
+            </div>
+
+            <!-- CHARTS ROW 1 -->
+            <div class="charts-grid two-col">
+                <div class="glass-card">
+                    <div class="card-header">
+                        <h3>5-Year Revenue & Net Income Trajectory ($USD)</h3>
+                    </div>
+                    <div class="chart-wrapper">
+                        <canvas id="chart-revenue-income"></canvas>
+                    </div>
+                </div>
+                <div class="glass-card">
+                    <div class="card-header">
+                        <h3>Sector Margin Comparison (2025 Gross vs Net %)</h3>
+                    </div>
+                    <div class="chart-wrapper">
+                        <canvas id="chart-sector-margins"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: MARGINS -->
+        <section id="tab-margins" class="tab-pane">
+            <div class="charts-grid two-col">
+                <div class="glass-card">
+                    <div class="card-header">
+                        <h3>Gross, Operating & Net Margin Trends (2021-2025)</h3>
+                    </div>
+                    <div class="chart-wrapper">
+                        <canvas id="chart-margin-trends"></canvas>
+                    </div>
+                </div>
+                <div class="glass-card">
+                    <div class="card-header">
+                        <h3>Free Cash Flow (FCF) vs Net Income Conversion</h3>
+                    </div>
+                    <div class="chart-wrapper">
+                        <canvas id="chart-cash-conversion"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 3: DUPONT ROE -->
+        <section id="tab-dupont" class="tab-pane">
+            <div class="glass-card">
+                <div class="card-header">
+                    <h3>3-Step DuPont ROE Decomposition Engine</h3>
+                </div>
+                <div class="experiment-stats-grid">
+                    <div class="exp-box">
+                        <h4>1. Net Profit Margin</h4>
+                        <div class="metric">20.85%</div>
+                        <p>Profitability Driver (Net Income / Revenue)</p>
+                    </div>
+                    <div class="exp-box vs-box">
+                        <div class="vs-circle">✕</div>
+                    </div>
+                    <div class="exp-box">
+                        <h4>2. Asset Turnover</h4>
+                        <div class="metric">0.80x</div>
+                        <p>Efficiency Driver (Revenue / Assets)</p>
+                    </div>
+                    <div class="exp-box vs-box">
+                        <div class="vs-circle">✕</div>
+                    </div>
+                    <div class="exp-box">
+                        <h4>3. Equity Multiplier</h4>
+                        <div class="metric">1.51x</div>
+                        <p>Financial Leverage Driver (Assets / Equity)</p>
+                    </div>
+                </div>
+
+                <div class="stat-summary-box">
+                    <div class="stat-pill highlight"><span class="label">Total DuPont ROE:</span> <strong>25.09%</strong></div>
+                    <div class="stat-pill"><span class="label">Driver Classification:</span> <strong>High-Quality Organic ROE (Margin Driven)</strong></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 4: SIMULATOR -->
+        <section id="tab-simulator" class="tab-pane">
+            <div class="simulator-layout">
+                <div class="glass-card sim-controls">
+                    <h3>Interactive Profitability & Margin Simulator</h3>
+                    <p class="sim-desc">Adjust COGS reduction and revenue growth sliders to forecast net income expansion.</p>
+                    
+                    <div class="control-group">
+                        <label for="slider-cogs">COGS Cost Reduction: <span id="val-cogs">5%</span></label>
+                        <input type="range" id="slider-cogs" min="0" max="20" value="5" step="1">
+                    </div>
+
+                    <div class="control-group">
+                        <label for="slider-rev-growth">Target Revenue Growth: <span id="val-rev-growth">12%</span></label>
+                        <input type="range" id="slider-rev-growth" min="0" max="30" value="12" step="1">
+                    </div>
+                </div>
+
+                <div class="glass-card sim-results">
+                    <h3>Projected 2026 Financial Impact</h3>
+                    <div class="sim-metric-big">
+                        <span class="sim-label">Projected Net Income</span>
+                        <div class="sim-value" id="sim-net-income-output">$4,120,000</div>
+                    </div>
+                    <div class="sim-metric-grid">
+                        <div class="sim-mini">
+                            <span>Projected Net Margin</span>
+                            <strong id="sim-net-margin-output">23.4%</strong>
+                        </div>
+                        <div class="sim-mini">
+                            <span>Incremental Profit</span>
+                            <strong id="sim-incremental-output">+$839,190</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 5: SQL LAB -->
+        <section id="tab-sql" class="tab-pane">
+            <div class="glass-card">
+                <div class="card-header">
+                    <h3>SQL Query Inspector (Click any query to view code)</h3>
+                </div>
+                <div class="sql-lab-container">
+                    <div class="sql-sidebar">
+                        <button class="sql-btn active" onclick="loadSqlQuery('profitability')">02_profitability_ratios.sql</button>
+                        <button class="sql-btn" onclick="loadSqlQuery('liquidity')">03_liquidity_leverage_ratios.sql</button>
+                        <button class="sql-btn" onclick="loadSqlQuery('dupont')">04_dupont_roe_decomposition.sql</button>
+                        <button class="sql-btn" onclick="loadSqlQuery('cashflow')">05_cash_flow_free_cash_flow.sql</button>
+                    </div>
+                    <div class="sql-editor-view">
+                        <pre><code id="sql-code-display">-- Select a query from the sidebar to inspect syntax</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- MEMO MODAL -->
+    <div id="memo-modal" class="modal-overlay">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2>Executive Financial Performance Memo</h2>
+                <button class="close-btn" onclick="closeMemoModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <h4>TO: Board of Directors & Executive Management</h4>
+                <h4>FROM: Lenka Sri Sai Preethi, Financial Analytics Lead</h4>
+                <h4>SUBJECT: 5-Year Corporate Financial Performance & Margin Health Audit</h4>
+                <hr>
+                <p><strong>1. Executive Summary:</strong> Over the 2021-2025 period, Apex Tech Solutions expanded annual revenue from $10.0M to $15.74M (+57.4% cumulative growth) while sustaining a strong **65.0% Gross Margin** and **20.85% Net Profit Margin**.</p>
+                <p><strong>2. Solvency & Liquidity:</strong> Current ratio stands at **2.43x** (well above the 1.5x risk threshold) with a conservative Debt-to-Equity ratio of **0.45x**.</p>
+                <p><strong>3. DuPont ROE Breakdown:</strong> Return on Equity reached **25.09%**, driven by organic net profitability rather than excessive financial leverage.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

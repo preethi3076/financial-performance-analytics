@@ -1,0 +1,10 @@
+# Personal Interview & Resume Prep Files (Local Only - Not for GitHub)
+RESUME_BULLETS.md
+PROJECT_EXPLANATION.md
+
+# Python Environment & Cache
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+env/
